@@ -3,171 +3,854 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>游泳訓練配速計算器</title>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
+    <title>Anywhere Campers 露營車報價單</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Microsoft YaHei', 'SimHei', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 40px;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 3px solid #FF9D00;
+            padding-bottom: 20px;
+        }
+        .logo-section {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .logo {
+            width: 120px;
+            height: 120px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        h1 {
+            color: #FF9D00;
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            color: #0066CC;
+            font-size: 18px;
+        }
+        .hero-image {
+            width: 100%;
+            height: auto;
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            max-height: 400px;
+            object-fit: cover;
+        }
+        .quote-info {
+            background-color: #E8F4F8;
+            border-left: 4px solid #0099FF;
+            padding: 20px;
+            margin: 30px 0;
+            border-radius: 5px;
+        }
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px dotted #ccc;
+        }
+        .info-label {
+            font-weight: bold;
+            color: #333;
+        }
+        .info-value {
+            color: #0066CC;
+            font-weight: bold;
+        }
+        .section-title {
+            background-color: #FF9D00;
+            color: white;
+            padding: 15px 20px;
+            margin: 30px 0 20px 0;
+            font-size: 24px;
+            font-weight: bold;
+            border-radius: 5px;
+        }
+        .vehicle-options {
+            margin: 20px 0;
+        }
+        .transmission-group {
+            margin-bottom: 30px;
+        }
+        .transmission-title {
+            background-color: #f0f0f0;
+            padding: 12px 15px;
+            font-weight: bold;
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 15px;
+            border-left: 4px solid #FF9D00;
+        }
+        .vehicle-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            border: 1px solid #ddd;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            background-color: #fafafa;
+            transition: all 0.3s ease;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .vehicle-item:hover {
+            background-color: #fff3e0;
+            border-color: #FF9D00;
+            box-shadow: 0 2px 8px rgba(255, 157, 0, 0.2);
+        }
+        .vehicle-name {
+            font-weight: bold;
+            color: #FF9D00;
+            flex: 1;
+            min-width: 200px;
+        }
+        .vehicle-capacity {
+            color: #666;
+            font-size: 14px;
+            flex: 1;
+        }
+        .vehicle-price-section {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            min-width: 300px;
+        }
+        .vehicle-price {
+            font-size: 18px;
+            font-weight: bold;
+            color: #0066CC;
+            text-align: center;
+        }
+        .price-eur {
+            text-align: right;
+        }
+        .price-twd {
+            text-align: right;
+        }
+        .currency-label {
+            font-size: 12px;
+            color: #999;
+        }
+        .what-included {
+            background-color: #FFF9E6;
+            border: 2px solid #FF9D00;
+            padding: 25px;
+            margin: 30px 0;
+            border-radius: 8px;
+        }
+        .what-included h3 {
+            color: #FF9D00;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+        .what-included ul {
+            list-style-position: inside;
+            margin-left: 20px;
+        }
+        .what-included li {
+            margin-bottom: 10px;
+            padding-left: 10px;
+        }
+        .vehicle-detail {
+            page-break-inside: avoid;
+            margin: 40px 0;
+            padding: 30px;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+        .vehicle-detail h2 {
+            color: #FF9D00;
+            font-size: 28px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #FF9D00;
+        }
+        .vehicle-image {
+            width: 100%;
+            height: auto;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            max-height: 350px;
+            object-fit: cover;
+        }
+        .detail-section {
+            margin-bottom: 25px;
+        }
+        .detail-section h3 {
+            color: #FF9D00;
+            font-size: 18px;
+            margin-bottom: 12px;
+            font-weight: bold;
+        }
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 20px;
+        }
+        .spec-list {
+            list-style: none;
+            padding-left: 0;
+        }
+        .spec-list li {
+            padding: 8px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+        .spec-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #FF9D00;
+            font-weight: bold;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid #ddd;
+            color: #666;
+        }
+        .note {
+            background-color: #E8F5E9;
+            border-left: 4px solid #4CAF50;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+            color: #2E7D32;
+        }
+        .price-highlight {
+            background-color: #FFF3E0;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        .price-highlight .label {
+            font-size: 14px;
+            color: #666;
+        }
+        .price-highlight .amount {
+            font-size: 32px;
+            color: #0066CC;
+            font-weight: bold;
+        }
+        .exchange-rate-note {
+            background-color: #E3F2FD;
+            border-left: 4px solid #1976D2;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+            color: #1565C0;
+            font-size: 14px;
+        }
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .gallery-item {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        .gallery-item:hover {
+            transform: translateY(-5px);
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        @media (max-width: 768px) {
+            .two-column {
+                grid-template-columns: 1fr;
+            }
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+            .vehicle-item {
+                flex-direction: column;
+            }
+            .vehicle-price-section {
+                width: 100%;
+                justify-content: space-between;
+            }
+        }
+        @media print {
+            body {
+                background-color: white;
+            }
+            .container {
+                box-shadow: none;
+                max-width: 100%;
+                padding: 0;
+            }
+        }
+    </style>
 </head>
 <body>
     <div class="container">
-        <div class="glass-container">
-            <div class="header">
-                <h1>泳速計算</h1>
-                <p>游泳訓練配速計算器</p>
-                <p class="subtitle">計算CSS臨界泳速與多距離訓練配速</p>
+        <!-- 頭部 -->
+        <header>
+            <div class="logo-section">
+                <div class="logo">
+                    <img src="logo.png" alt="Anywhere Campers Logo">
+                </div>
+                <div>
+                    <h1>露營車租賃報價單</h1>
+                    <p class="subtitle">歐洲一站式房車租賃服務</p>
+                </div>
             </div>
+        </header>
 
-            <div class="content">
-                <!-- 輸入區域 -->
-                <div class="input-section">
-                    <h2>基準成績設定</h2>
+        <!-- 主圖 -->
+        <img src="hero.png" alt="Anywhere Campers - 露營車" class="hero-image">
 
-                    <div class="input-group">
-                        <div class="input-field">
-                            <label for="distance">參考距離</label>
-                            <select id="distance">
-                                <option value="50">50m</option>
-                                <option value="100" selected>100m (推薦)</option>
-                                <option value="400">400m</option>
-                                <option value="800">800m</option>
-                                <option value="1500">1500m</option>
-                                <option value="3000">3000m</option>
-                            </select>
-                            <div class="input-help">選擇你的參考距離</div>
-                        </div>
+        <!-- 匯率說明 -->
+        <div class="exchange-rate-note">
+            <strong>💱 匯率說明：</strong> 本報價單同時顯示歐元(EUR)和新台幣(TWD)金額。匯率以 1 EUR = 34.5 TWD 計算（僅供參考，實際匯率請以銀行公告為準）。
+        </div>
 
-                        <div class="input-field">
-                            <label for="minutes">時間 (分:秒)</label>
-                            <input type="text" id="minutes" placeholder="例: 2:15" value="2:15">
-                            <div class="input-help">輸入格式: 分:秒</div>
-                        </div>
-
-                        <div class="input-field">
-                            <label for="poolType">泳池類型</label>
-                            <select id="poolType">
-                                <option value="scm">短池 SCM (25m)</option>
-                                <option value="lcm">長池 LCM (50m)</option>
-                            </select>
-                            <div class="input-help">長池或短池</div>
-                        </div>
-                    </div>
-
-                    <div class="button-group">
-                        <button class="btn-calculate" onclick="calculatePace()">計算配速</button>
-                        <button class="btn-reset" onclick="resetForm()">重新輸入</button>
-                    </div>
+        <!-- 基本信息 -->
+        <div class="quote-info">
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="info-label">取車城市：</span>
+                    <span class="info-value">法蘭克福</span>
                 </div>
-
-                <!-- 警告信息 -->
-                <div id="warningBox" class="warning" style="display:none;"></div>
-
-                <!-- 結果區域 -->
-                <div id="resultsContainer" style="display:none;">
-                    <!-- CSS 臨界泳速卡片 -->
-                    <div class="results">
-                        <div class="stats-card css-highlight">
-                            <div class="stats-title">CSS 臨界泳速</div>
-                            <div class="stats-value" id="cssValue">-</div>
-                            <div class="stats-description" id="cssDesc">
-                                臨界泳速是你能維持30-40分鐘的最快配速。這是有氧/無氧訓練的分界線。
-                            </div>
-                        </div>
-
-                        <div class="stats-card">
-                            <div class="stats-title">基準配速</div>
-                            <div class="stats-value" id="basePaceValue">-</div>
-                            <div class="stats-description" id="basePaceDesc">
-                                根據你輸入的參考成績計算的配速。
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- 距離配速表 -->
-                    <h2 class="section-title">多距離配速參考</h2>
-                    <table class="pace-table" id="distanceTable">
-                        <thead>
-                            <tr>
-                                <th>距離</th>
-                                <th>E-pace<br>恢復</th>
-                                <th>L-pace<br>長距離</th>
-                                <th>M-pace<br>有氧</th>
-                                <th>T-pace<br>臨界</th>
-                                <th>I-pace<br>間歇</th>
-                                <th>S-pace<br>衝刺</th>
-                            </tr>
-                        </thead>
-                        <tbody id="distanceTableBody">
-                        </tbody>
-                    </table>
-
-                    <!-- 訓練強度指南 -->
-                    <h2 class="section-title">訓練強度配速指南</h2>
-                    <div class="intensity-table" id="intensityTable"></div>
-
-                    <!-- 訓練強度圖例 -->
-                    <h2 class="section-title">訓練區間說明</h2>
-                    <div class="intensity-legend">
-                        <div class="legend-item">
-                            <div class="legend-color" style="background: #9db4b8;"></div>
-                            <div class="legend-text">
-                                <div class="legend-name">E-pace</div>
-                                <div class="legend-desc">Easy | 60-75% | 恢復日、基礎訓練</div>
-                            </div>
-                        </div>
-                        <div class="legend-item">
-                            <div class="legend-color" style="background: #a9b5b8;"></div>
-                            <div class="legend-text">
-                                <div class="legend-name">L-pace</div>
-                                <div class="legend-desc">Long | 75-85% | 長距離耐力</div>
-                            </div>
-                        </div>
-                        <div class="legend-item">
-                            <div class="legend-color" style="background: #c9a875;"></div>
-                            <div class="legend-text">
-                                <div class="legend-name">M-pace</div>
-                                <div class="legend-desc">Moderate | 85-90% | 有氧訓練</div>
-                            </div>
-                        </div>
-                        <div class="legend-item">
-                            <div class="legend-color" style="background: #bda9a0;"></div>
-                            <div class="legend-text">
-                                <div class="legend-name">T-pace</div>
-                                <div class="legend-desc">Threshold | 90-95% | 臨界速度</div>
-                            </div>
-                        </div>
-                        <div class="legend-item">
-                            <div class="legend-color" style="background: #b8998f;"></div>
-                            <div class="legend-text">
-                                <div class="legend-name">I-pace</div>
-                                <div class="legend-desc">Interval | 95-100% | 間歇訓練</div>
-                            </div>
-                        </div>
-                        <div class="legend-item">
-                            <div class="legend-color" style="background: #a87b6f;"></div>
-                            <div class="legend-text">
-                                <div class="legend-name">S-pace</div>
-                                <div class="legend-desc">Sprint | 100%+ | 短距離衝刺</div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- 備註 -->
-                    <div class="footnote">
-                        <strong>使用說明</strong><br>
-                        • <strong>CSS (Critical Swimming Speed)</strong> 是游泳訓練的關鍵指標，代表你能維持30-40分鐘的最快配速。<br>
-                        • <strong>短池 vs 長池</strong>：同樣泳力在短池會快1分鐘以上（因為蹬牆次數多30次）。<br>
-                        • <strong>訓練配速</strong>基於CSS計算，不同強度用於不同訓練目標。<br>
-                        • 所有配速採用 <strong>分:秒 /100m</strong> 格式顯示。
-                    </div>
+                <div class="info-item">
+                    <span class="info-label">取車日期：</span>
+                    <span class="info-value">2026年7月4日</span>
                 </div>
-
-                <!-- 初始狀態提示 -->
-                <div id="emptyState" class="no-data">
-                    <p>輸入你的基準成績，點擊「計算配速」來生成訓練配速表</p>
+                <div class="info-item">
+                    <span class="info-label">還車城市：</span>
+                    <span class="info-value">法蘭克福</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">還車日期：</span>
+                    <span class="info-value">2026年7月13日</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">租賃天數：</span>
+                    <span class="info-value">10天</span>
                 </div>
             </div>
         </div>
-    </div>
 
-    <script src="script.js"></script>
+        <!-- 自動變速器車型 -->
+        <div class="section-title">🔧 自動變速器車型</div>
+        <div class="vehicle-options">
+            <div class="transmission-group">
+                <div class="vehicle-item">
+                    <div>
+                        <div class="vehicle-name">卡拉多 T447 (2024版) / 陽光 T68</div>
+                        <div class="vehicle-capacity">最多4人</div>
+                    </div>
+                    <div class="vehicle-price-section">
+                        <div class="vehicle-price">
+                            <div class="price-eur">€3,050</div>
+                            <div class="currency-label">歐元</div>
+                        </div>
+                        <div class="vehicle-price">
+                            <div class="price-twd">NT$105,225</div>
+                            <div class="currency-label">台幣</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="vehicle-item">
+                    <div>
+                        <div class="vehicle-name">阿德里亞 Matrix M670SL</div>
+                        <div class="vehicle-capacity">最多4名成人 + 1名兒童</div>
+                    </div>
+                    <div class="vehicle-price-section">
+                        <div class="vehicle-price">
+                            <div class="price-eur">€3,150</div>
+                            <div class="currency-label">歐元</div>
+                        </div>
+                        <div class="vehicle-price">
+                            <div class="price-twd">NT$108,675</div>
+                            <div class="currency-label">台幣</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="vehicle-item">
+                    <div>
+                        <div class="vehicle-name">陽光 A70</div>
+                        <div class="vehicle-capacity">最多4名成人 + 2名兒童</div>
+                    </div>
+                    <div class="vehicle-price-section">
+                        <div class="vehicle-price">
+                            <div class="price-eur">€3,050</div>
+                            <div class="currency-label">歐元</div>
+                        </div>
+                        <div class="vehicle-price">
+                            <div class="price-twd">NT$105,225</div>
+                            <div class="currency-label">台幣</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 手動變速器車型 -->
+        <div class="section-title">⚙️ 手動變速器車型</div>
+        <div class="vehicle-options">
+            <div class="transmission-group">
+                <div class="vehicle-item">
+                    <div>
+                        <div class="vehicle-name">卡拉多 T447 - 2024版</div>
+                        <div class="vehicle-capacity">最多4人</div>
+                    </div>
+                    <div class="vehicle-price-section">
+                        <div class="vehicle-price">
+                            <div class="price-eur">€2,900</div>
+                            <div class="currency-label">歐元</div>
+                        </div>
+                        <div class="vehicle-price">
+                            <div class="price-twd">NT$100,050</div>
+                            <div class="currency-label">台幣</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="vehicle-item">
+                    <div>
+                        <div class="vehicle-name">阿德里亞 Matrix M670SL</div>
+                        <div class="vehicle-capacity">最多4名成人 + 1名兒童</div>
+                    </div>
+                    <div class="vehicle-price-section">
+                        <div class="vehicle-price">
+                            <div class="price-eur">€2,900</div>
+                            <div class="currency-label">歐元</div>
+                        </div>
+                        <div class="vehicle-price">
+                            <div class="price-twd">NT$100,050</div>
+                            <div class="currency-label">台幣</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="vehicle-item">
+                    <div>
+                        <div class="vehicle-name">陽光 A70</div>
+                        <div class="vehicle-capacity">最多4名成人 + 2名兒童</div>
+                    </div>
+                    <div class="vehicle-price-section">
+                        <div class="vehicle-price">
+                            <div class="price-eur">€2,950</div>
+                            <div class="currency-label">歐元</div>
+                        </div>
+                        <div class="vehicle-price">
+                            <div class="price-twd">NT$101,775</div>
+                            <div class="currency-label">台幣</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 價格包含內容 -->
+        <div class="what-included">
+            <h3>✨ 租賃價格包括：</h3>
+            <ul>
+                <li>完整的設備配置：廚具、衛生化學品、枕頭和被套、床單、毛巾</li>
+                <li>露營設備：桌子、露營椅、小型木炭烤架</li>
+                <li>2台山地自行車</li>
+                <li>捷克共和國、奧地利和瑞士的高速公路標誌</li>
+                <li>無限里程、無限駕駛人數</li>
+                <li>取車時的專業講解和培訓</li>
+                <li>自行車架、遮陽篷、每個窗口的蚊蟲防護網</li>
+                <li>冰箱和冷凍庫、營地連接電纜、注滿淡水的水管</li>
+                <li>24/7 諮詢熱線、客戶支持和安聯全歐洲協助服務</li>
+                <li><strong>無需額外費用</strong></li>
+            </ul>
+        </div>
+
+        <!-- 車型詳細信息 -->
+        <h2 style="color: #FF9D00; margin-top: 50px; font-size: 32px; text-align: center;">🚐 車型詳細規格</h2>
+
+        <!-- 卡拉多 T447 自動 -->
+        <div class="vehicle-detail">
+            <h2>卡拉多 T447 (2024版) / 陽光 T68</h2>
+            <p style="color: #FF9D00; font-weight: bold; font-size: 16px; margin-bottom: 10px;">自動變速器 | 最多4人</p>
+            <p style="color: #0066CC; font-weight: bold; margin-bottom: 20px;">10天租賃價格：€3,050 / NT$105,225</p>
+            
+            <p>卡拉多T447和陽光T68都是配備自動變速器的舒適房車，擁有您所需的一切。配備全套廚房、大號床位、帶馬桶和淋浴的衛生間以及自行車架。房車還配有大型車庫。</p>
+            
+            <div class="two-column">
+                <div class="detail-section">
+                    <h3>⚙️ 設備配置</h3>
+                    <ul class="spec-list">
+                        <li>2個 ISOFIX</li>
+                        <li>車廂和居住區空調</li>
+                        <li>109升冰箱，帶冷凍庫</li>
+                        <li>三爐燃氣灶</li>
+                        <li>獨立淋浴和馬桶</li>
+                        <li>易於加氣的汽油箱</li>
+                        <li>強化隔熱</li>
+                        <li>供暖和熱水</li>
+                        <li>窗簾和蚊蟲防護網</li>
+                        <li>12V、230V和USB插座</li>
+                        <li>帶寬門的大型車庫</li>
+                        <li>遮陽篷</li>
+                        <li>2輛自行車車架</li>
+                        <li>露營家具</li>
+                        <li>烤架</li>
+                    </ul>
+                </div>
+                <div class="detail-section">
+                    <h3>📋 技術規格</h3>
+                    <ul class="spec-list">
+                        <li>福特/菲亞特底盤房車</li>
+                        <li>自動變速器</li>
+                        <li>製造年份 2024-2025</li>
+                        <li>尺寸：長7.4米，寬2.35米，外部高3米，內部高2.2米</li>
+                        <li>155-180馬力柴油發動機</li>
+                        <li>帶GPS的汽車收音機</li>
+                        <li>ABS + ESP</li>
+                        <li>90升柴油箱</li>
+                        <li>140升清水箱</li>
+                        <li>92升廢水箱</li>
+                        <li>電動窗控制</li>
+                        <li>帶遙控的中央鎖</li>
+                        <li>定速巡航</li>
+                        <li>車廂和居住部分空調</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="note">
+                <strong>💡 更多信息：</strong> <a href="https://anywherecampers.com/our-campers/" target="_blank">訪問官方網站</a>
+            </div>
+        </div>
+
+        <!-- 阿德里亞 Matrix M670SL 自動 -->
+        <div class="vehicle-detail">
+            <h2>阿德里亞 Matrix M670SL</h2>
+            <p style="color: #FF9D00; font-weight: bold; font-size: 16px; margin-bottom: 10px;">自動變速器 | 最多4名成人 + 1名兒童</p>
+            <p style="color: #0066CC; font-weight: bold; margin-bottom: 20px;">10天租賃價格：€3,150 / NT$108,675</p>
+            
+            <p>優雅的房車，最多可容納4名成人和1名兒童，兼具風格和舒適。主要優勢是8速自動變速器，結合強大的發動機，讓您的駕駛更加輕鬆。配備齊全的廚房、寬敞的臥室和獨立的淋浴和馬桶。房車配備寬敞的車庫。</p>
+            
+            <div class="two-column">
+                <div class="detail-section">
+                    <h3>⚙️ 設備配置</h3>
+                    <ul class="spec-list">
+                        <li>2個 ISOFIX</li>
+                        <li>車廂和居住區空調</li>
+                        <li>120升冰箱，帶冷凍庫</li>
+                        <li>三爐燃氣灶</li>
+                        <li>獨立淋浴和馬桶</li>
+                        <li>易於加氣的汽油箱</li>
+                        <li>強化隔熱</li>
+                        <li>供暖和熱水</li>
+                        <li>窗簾和蚊蟲防護網</li>
+                        <li>12V、230V和USB插座</li>
+                        <li>帶寬門的大型車庫</li>
+                        <li>遮陽篷</li>
+                        <li>2輛自行車車架</li>
+                        <li>露營家具</li>
+                        <li>烤架</li>
+                    </ul>
+                </div>
+                <div class="detail-section">
+                    <h3>📋 技術規格</h3>
+                    <ul class="spec-list">
+                        <li>雪鐵龍底盤房車</li>
+                        <li>自動變速器</li>
+                        <li>製造年份 2026</li>
+                        <li>尺寸：長7.4米，寬2.35米，外部高3米，內部高2.2米</li>
+                        <li>GPS導航</li>
+                        <li>ABS + ESP</li>
+                        <li>90升柴油箱</li>
+                        <li>140升清水箱</li>
+                        <li>92升廢水箱</li>
+                        <li>電動窗控制</li>
+                        <li>帶遙控的中央鎖</li>
+                        <li>定速巡航</li>
+                        <li>車廂和居住部分空調</li>
+                        <li>多媒體收音機系統</li>
+                        <li>停車攝像頭</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="note">
+                <strong>💡 更多信息：</strong> <a href="https://anywherecampers.com/our-campers/" target="_blank">訪問官方網站</a>
+            </div>
+        </div>
+
+        <!-- 陽光 A70 自動 -->
+        <div class="vehicle-detail">
+            <h2>陽光 A70</h2>
+            <p style="color: #FF9D00; font-weight: bold; font-size: 16px; margin-bottom: 10px;">自動變速器 | 最多6人</p>
+            <p style="color: #0066CC; font-weight: bold; margin-bottom: 20px;">10天租賃價格：€3,050 / NT$105,225</p>
+            
+            <p>寬敞的房車，配備壁龕，非常適合最多6人旅行。具有齊全的小廚房、帶馬桶的淋浴和所有乘客的舒適睡眠。寬敞的車庫可輕鬆容納運動設備、露營家具甚至摩托車——冒險旅行的理想伴侶。</p>
+            
+            <div class="two-column">
+                <div class="detail-section">
+                    <h3>⚙️ 設備配置</h3>
+                    <ul class="spec-list">
+                        <li>三爐燃氣灶</li>
+                        <li>淋浴和馬桶</li>
+                        <li>易於加氣的汽油箱</li>
+                        <li>強化隔熱</li>
+                        <li>供暖和熱水</li>
+                        <li>窗簾和蚊蟲防護網</li>
+                        <li>12V和230V電源插座</li>
+                        <li>帶寬門的大型車庫</li>
+                        <li>遮陽篷</li>
+                        <li>4輛自行車車架</li>
+                        <li>露營家具</li>
+                        <li>燒烤烤架</li>
+                        <li>冰箱冷凍櫃</li>
+                    </ul>
+                </div>
+                <div class="detail-section">
+                    <h3>📋 技術規格</h3>
+                    <ul class="spec-list">
+                        <li>菲亞特底盤房車</li>
+                        <li>自動變速器</li>
+                        <li>製造年份 2025-2026</li>
+                        <li>2個 Iso-fix 安全扣</li>
+                        <li>尺寸：長7.25米，寬2.32米，高3.14米</li>
+                        <li>內部高度：195厘米</li>
+                        <li>大扭矩160馬力柴油發動機</li>
+                        <li>駕駛員和乘客安全氣囊</li>
+                        <li>ABS + ESP</li>
+                        <li>90升柴油箱</li>
+                        <li>120升清水箱</li>
+                        <li>90升廢水箱</li>
+                        <li>汽車收音機</li>
+                        <li>電動窗</li>
+                        <li>定速巡航</li>
+                        <li>車廂空調</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="note">
+                <strong>💡 更多信息：</strong> <a href="https://anywherecampers.com/our-campers/" target="_blank">訪問官方網站</a>
+            </div>
+        </div>
+
+        <!-- 卡拉多 T447 手動 -->
+        <div class="vehicle-detail">
+            <h2>卡拉多 T447 - 2024版</h2>
+            <p style="color: #FF9D00; font-weight: bold; font-size: 16px; margin-bottom: 10px;">手動變速器 | 最多4人</p>
+            <p style="color: #0066CC; font-weight: bold; margin-bottom: 20px;">10天租賃價格：€2,900 / NT$100,050</p>
+            
+            <p>我們車隊中最新的車型是卡拉多T447。這款配備手動變速器的房車最多可容納4名乘客。齊全的廚房、寬敞的臥室和獨立的淋浴和馬桶使房車成為真正的輪上之家。寬敞的車庫可容納您的運動設備。</p>
+            
+            <div class="two-column">
+                <div class="detail-section">
+                    <h3>⚙️ 設備配置</h3>
+                    <ul class="spec-list">
+                        <li>160升冰箱，帶冷凍庫</li>
+                        <li>三爐燃氣灶</li>
+                        <li>獨立淋浴和馬桶</li>
+                        <li>易於加氣的汽油箱</li>
+                        <li>強化隔熱</li>
+                        <li>供暖和熱水</li>
+                        <li>窗簾和蚊蟲防護網</li>
+                        <li>12V和230V電源插座</li>
+                        <li>帶寬門的大型車庫</li>
+                        <li>遮陽篷</li>
+                        <li>4輛自行車車架</li>
+                        <li>露營家具</li>
+                        <li>燒烤烤架</li>
+                    </ul>
+                </div>
+                <div class="detail-section">
+                    <h3>📋 技術規格</h3>
+                    <ul class="spec-list">
+                        <li>菲亞特底盤房車</li>
+                        <li>6速手動變速器</li>
+                        <li>製造年份 2024</li>
+                        <li>尺寸：長7.45米，寬2.35米，高2.9米</li>
+                        <li>大扭矩140馬力柴油發動機</li>
+                        <li>安卓汽車收音機</li>
+                        <li>ABS + ESP</li>
+                        <li>130升清水箱</li>
+                        <li>95升廢水箱</li>
+                        <li>電動窗</li>
+                        <li>帶遙控的中央鎖</li>
+                        <li>定速巡航</li>
+                        <li>Truma Combi 6 供暖系統</li>
+                        <li>車廂空調</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="note">
+                <strong>💡 更多信息：</strong> <a href="https://anywherecampers.com/our-campers/" target="_blank">訪問官方網站</a>
+            </div>
+        </div>
+
+        <!-- 阿德里亞 Matrix M670SL 手動 -->
+        <div class="vehicle-detail">
+            <h2>阿德里亞 Matrix M670SL</h2>
+            <p style="color: #FF9D00; font-weight: bold; font-size: 16px; margin-bottom: 10px;">手動變速器 | 最多4名成人 + 1名兒童</p>
+            <p style="color: #0066CC; font-weight: bold; margin-bottom: 20px;">10天租賃價格：€2,900 / NT$100,050</p>
+            
+            <p>深受歡迎的房車，最多可容納4名成人和1名兒童，配備手動變速器。齊全的廚房、寬敞的臥室和獨立的淋浴和馬桶使房車成為真正的輪上之家。寬敞的車庫可容納您的運動設備或摩托車。</p>
+            
+            <div class="two-column">
+                <div class="detail-section">
+                    <h3>⚙️ 設備配置</h3>
+                    <ul class="spec-list">
+                        <li>冰箱冷凍櫃</li>
+                        <li>三爐燃氣灶</li>
+                        <li>淋浴和馬桶</li>
+                        <li>易於加氣的汽油箱</li>
+                        <li>強化隔熱</li>
+                        <li>供暖和熱水</li>
+                        <li>窗簾和蚊蟲防護網</li>
+                        <li>12V和230V電源插座</li>
+                        <li>帶寬門的大型車庫</li>
+                        <li>遮陽篷</li>
+                        <li>4輛自行車車架</li>
+                        <li>露營家具</li>
+                        <li>燒烤烤架</li>
+                    </ul>
+                </div>
+                <div class="detail-section">
+                    <h3>📋 技術規格</h3>
+                    <ul class="spec-list">
+                        <li>雪鐵龍底盤房車</li>
+                        <li>6速手動變速器</li>
+                        <li>製造年份 2023-2025</li>
+                        <li>尺寸：長7.4米，寬2.35米，高2.8米</li>
+                        <li>大扭矩160馬力柴油發動機</li>
+                        <li>駕駛員和乘客安全氣囊</li>
+                        <li>ABS + ESP</li>
+                        <li>90升柴油箱</li>
+                        <li>140升清水箱</li>
+                        <li>85升廢水箱</li>
+                        <li>汽車收音機</li>
+                        <li>電動窗</li>
+                        <li>帶遙控的中央鎖</li>
+                        <li>定速巡航</li>
+                        <li>車廂空調</li>
+                        <li>2個 Isofix 安全扣</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="note">
+                <strong>💡 更多信息：</strong> <a href="https://anywherecampers.com/our-campers/" target="_blank">訪問官方網站</a>
+            </div>
+        </div>
+
+        <!-- 陽光 A70 手動 -->
+        <div class="vehicle-detail">
+            <h2>陽光 A70</h2>
+            <p style="color: #FF9D00; font-weight: bold; font-size: 16px; margin-bottom: 10px;">手動變速器 | 最多4名成人 + 2名兒童</p>
+            <p style="color: #0066CC; font-weight: bold; margin-bottom: 20px;">10天租賃價格：€2,950 / NT$101,775</p>
+            
+            <p>配備壁龕的房車，可輕鬆容納最多6名乘客。廚房、淋浴+馬桶和適合所有6名乘客的床位都是標配。寬敞的高級車庫可容納您的運動設備、露營家具和摩托車。</p>
+            
+            <div class="two-column">
+                <div class="detail-section">
+                    <h3>⚙️ 設備配置</h3>
+                    <ul class="spec-list">
+                        <li>三爐燃氣灶</li>
+                        <li>淋浴和馬桶</li>
+                        <li>易於加氣的汽油箱</li>
+                        <li>強化隔熱</li>
+                        <li>供暖和熱水</li>
+                        <li>窗簾和蚊蟲防護網</li>
+                        <li>12V和230V電源插座</li>
+                        <li>帶寬門的大型車庫</li>
+                        <li>遮陽篷</li>
+                        <li>2-4輛自行車車架</li>
+                        <li>露營家具</li>
+                        <li>燒烤烤架</li>
+                        <li>冰箱冷凍櫃</li>
+                    </ul>
+                </div>
+                <div class="detail-section">
+                    <h3>📋 技術規格</h3>
+                    <ul class="spec-list">
+                        <li>菲亞特底盤房車</li>
+                        <li>6速手動變速器</li>
+                        <li>製造年份 2024-2026</li>
+                        <li>2個 Isofix 安全扣</li>
+                        <li>尺寸：長7.25米，寬2.32米，高3.14米</li>
+                        <li>內部高度：195厘米</li>
+                        <li>大扭矩140馬力柴油發動機</li>
+                        <li>駕駛員和乘客安全氣囊</li>
+                        <li>ABS + ESP</li>
+                        <li>90升柴油箱</li>
+                        <li>120升清水箱</li>
+                        <li>90升廢水箱</li>
+                        <li>汽車收音機</li>
+                        <li>電動窗</li>
+                        <li>定速巡航</li>
+                        <li>車廂空調</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="note">
+                <strong>💡 更多信息：</strong> <a href="https://anywherecampers.com/our-campers/" target="_blank">訪問官方網站</a>
+            </div>
+        </div>
+
+        <!-- 底部 -->
+        <div class="footer">
+            <h3 style="color: #FF9D00;">Anywhere Campers</h3>
+            <p>歐洲一站式房車租賃服務</p>
+            <p style="margin-top: 15px; font-size: 14px;">
+                <strong>更多信息：</strong> <a href="https://anywherecampers.com/our-campers/" target="_blank" style="color: #0066CC;">訪問官方網站</a>
+            </p>
+            <div class="exchange-rate-note" style="text-align: left; margin-top: 20px;">
+                <strong>📌 重要提示：</strong>
+                <ul style="list-style-position: inside; margin-top: 10px;">
+                    <li>本報價單由 AI 協助翻譯，請與 Anywhere Campers 確認最新價格和條款。</li>
+                    <li>匯率以 1 EUR = 34.5 TWD 計算，實際匯率會隨時波動，請以您銀行公告為準。</li>
+                    <li>所有價格均為10天租賃價格，不含保險、燃料和其他可能的額外費用。</li>
+                    <li>建議提前預訂以確保最佳價格和車型選擇。</li>
+                </ul>
+            </div>
+        </div>
+    </div>
 </body>
 </html>
